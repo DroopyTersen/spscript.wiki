@@ -1,6 +1,6 @@
 # SPScript
 ### Easily use the SharePoint 2013 REST API
-My favorite SharePoint 2013 feature is the powerful REST API. However, [as I've written before](http://www.skylinetechnologies.com/Blog/Article/2480/Using-the-SharePoint-2013-Search-REST-API.aspx), sometimes the code can become a little verbose.  [**SPScript**](https://github.com/DroopyTersen/spscript) is a javascript library that aims to minimize the effort to use the SharePoint 2013 Rest API. 
+My favorite SharePoint 2013 feature is the powerful REST API. However, [as I've written before](http://www.skylinetechnologies.com/Blog/Article/2480/Using-the-SharePoint-2013-Search-REST-API.aspx), sometimes the code can become a little verbose.  [**SPScript**](https://github.com/DroopyTersen/spscript) is a javascript library that aims to minimize the effort of using the SharePoint 2013 Rest API. 
 
 For example, lets say we wanted to query a **Tasks** list and show all the items with a **Status** of **Completed**.  With SPScript, we can do this fairly quickly:
 ```javascript
