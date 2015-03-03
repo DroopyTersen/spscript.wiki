@@ -6,12 +6,11 @@ For example, lets say we wanted to query a **Tasks** list and show all the items
 ```javascript
 var showCompletedTasks = function() {
 	var dataService = new SPScript.RestDao("http://MySharePointSite.com");
+	dataService.lists("Tasks").findItems("Status", "Completed").then(displayTasks);
 
 	var displayTasks = function(tasks) {
-		$("#completed-tasks").html(JSON.stringify(tasks));
+		// Do work to output tasks to html
 	};
-
-	dataService.lists("Tasks").findItems("Status", "Completed").then(displayTasks);
 };
 ```
 
@@ -36,8 +35,8 @@ var showCompletedTasks = function() {
 		success: function(data) {
 			//validate the response
 			if (data && data.d && data.d.results && data.d.results.length) {
-				//spit out the results into a div
-				$("#completed-tasks").html(JSON.stringify(data.d.results));
+				var tasks = data.d.results;
+				// Do work to output tasks to html
 			}
 		},
 		// if it fails, display an alert
@@ -49,3 +48,5 @@ var showCompletedTasks = function() {
 	$.ajax(ajaxOptions);
 };
 ```
+Things get even more complicated for adding and updating list items.  But SPScript provides `addItem(item)` and `updateItem(id, updates)` helpers to greatly simplify the process.
+
