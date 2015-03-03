@@ -44,4 +44,4 @@ var ajaxOptions = {
 
 $.ajax(ajaxOptions);
 ```
-Things get even more complicated for adding and updating list items.  But SPScript provides `addItem(item)` and `updateItem(id, updates)` helpers to greatly simplify the process. Check out the [documentation](https://github.com/DroopyTersen/spscript#methods) for a full list of helper methods.
+SPScript isn't just for querying list items.  It also provides useful helpers for adding and updating items, using the Search service, and checking users' permissions.  Check out the [documentation](https://github.com/DroopyTersen/spscript#methods) for a full list of helper methods.
