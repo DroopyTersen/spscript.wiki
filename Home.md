@@ -46,6 +46,8 @@ $.ajax(ajaxOptions);
 ```
 SPScript isn't only for querying list items.  It also provides useful helpers for adding/updating items, using SharePoint Search, and checking users' permissions.  Check out the [documentation](https://github.com/DroopyTersen/spscript#methods) for a full list of helper methods.
 
-To get started download one of the following files and include it on your page.
+To get started, download one of the following files and include it on your page.
 - If you are not already referencing jQuery, [use this version which comes with a lightweight version of jQuery](https://raw.githubusercontent.com/DroopyTersen/spscript/master/dist/v1/spscript.zepto.js)
 - If you already are using jQuery, [use this version](https://raw.githubusercontent.com/DroopyTersen/spscript/master/dist/v1/spscript.js).
+
+For much more info, including usage examples, check out the [official documentation](https://github.com/DroopyTersen/spscript#spscript)
