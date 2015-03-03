@@ -48,6 +48,6 @@ SPScript isn't only for querying list items.  It also provides useful helpers fo
 
 To get started, download one of the following files and include it on your page.
 - If you already are using jQuery, [use this version](https://raw.githubusercontent.com/DroopyTersen/spscript/master/dist/v1/spscript.js).
-- Otherwise, [use this version which comes with a lightweight version of jQuery](https://raw.githubusercontent.com/DroopyTersen/spscript/master/dist/v1/spscript.zepto.js)
+- Otherwise, [use this version which includes a lightweight version of jQuery](https://raw.githubusercontent.com/DroopyTersen/spscript/master/dist/v1/spscript.zepto.js)
 
 For more info, including usage examples, check out the [official documentation](https://github.com/DroopyTersen/spscript#spscript)
