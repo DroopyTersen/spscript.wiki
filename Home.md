@@ -4,49 +4,44 @@ My favorite SharePoint 2013 feature is the powerful REST API. However, [as I've 
 
 For example, lets say we wanted to query a **Tasks** list and show all the items with a **Status** of **Completed**.  With SPScript, we can do this fairly quickly:
 ```javascript
-var showCompletedTasks = function() {
-	var dataService = new SPScript.RestDao("http://MySharePointSite.com");
-	dataService.lists("Tasks").findItems("Status", "Completed").then(displayTasks);
+var dataService = new SPScript.RestDao("http://MySharePointSite.com");
+dataService.lists("Tasks").findItems("Status", "Completed").then(displayTasks);
 
-	var displayTasks = function(tasks) {
-		// Do work to output tasks to html
-	};
+var displayTasks = function(tasks) {
+	// Do work to output tasks to html
 };
 ```
 
 To do the exact same work without SPScript requires much more code. We must consider advanced nuances like asynchronous callbacks, request headers, and OData response processing.
 ```javascript
-var showCompletedTasks = function() {
-	// Api url to all the Task items
-	var webUrl = "http://MySharePointSite.com";
-	var itemsUrl = "/api/web/Lists/getByTitle('Tasks')/Items";
-	// Only get tasks whose status is 'Completed'
-	var odata = "?$filter=Status eq 'Completed'";
+// Api url to all the Task items
+var webUrl = "http://MySharePointSite.com";
+var itemsUrl = "/api/web/Lists/getByTitle('Tasks')/Items";
+// Only get tasks whose status is 'Completed'
+var odata = "?$filter=Status eq 'Completed'";
 
-	// Setup the AJAX request
-	var ajaxOptions = {
-		url:  webUrl + itemsUrl + odata,
-		method: "GET",
-		// Make sure to set this Accept header
-		headers: {
-			"Accept": "application/json; odata=verbose"
-		},
-		// What to do when the request comes back
-		success: function(data) {
-			//validate the response
-			if (data && data.d && data.d.results && data.d.results.length) {
-				var tasks = data.d.results;
-				// Do work to output tasks to html
-			}
-		},
-		// if it fails, display an alert
-		error: function() {
-			alert("Something went wrong");
+// Setup the AJAX request
+var ajaxOptions = {
+	url:  webUrl + itemsUrl + odata,
+	method: "GET",
+	// Make sure to set this Accept header
+	headers: {
+		"Accept": "application/json; odata=verbose"
+	},
+	// What to do when the request comes back
+	success: function(data) {
+		//validate the response
+		if (data && data.d && data.d.results && data.d.results.length) {
+			var tasks = data.d.results;
+			// Do work to output tasks to html
 		}
-	};
-
-	$.ajax(ajaxOptions);
+	},
+	// if it fails, display an alert
+	error: function() {
+		alert("Something went wrong");
+	}
 };
-```
-Things get even more complicated for adding and updating list items.  But SPScript provides `addItem(item)` and `updateItem(id, updates)` helpers to greatly simplify the process.
 
+$.ajax(ajaxOptions);
+```
+Things get even more complicated for adding and updating list items.  But SPScript provides `addItem(item)` and `updateItem(id, updates)` helpers to greatly simplify the process. Check out the [documentation](https://github.com/DroopyTersen/spscript#methods) for a full list of helper methods.
