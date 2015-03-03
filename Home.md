@@ -14,8 +14,8 @@ var displayTasks = function(tasks) {
 
 To do the exact same work without SPScript requires much more code. We must consider advanced nuances like asynchronous callbacks, request headers, and OData response processing.
 ```javascript
-// Api url to all the Task items
 var webUrl = "http://MySharePointSite.com";
+// Api url to all the Task items
 var itemsUrl = "/api/web/Lists/getByTitle('Tasks')/Items";
 // Only get tasks whose status is 'Completed'
 var odata = "?$filter=Status eq 'Completed'";
