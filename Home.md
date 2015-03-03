@@ -44,4 +44,4 @@ var ajaxOptions = {
 
 $.ajax(ajaxOptions);
 ```
-SPScript isn't just for querying list items.  It also provides useful helpers for adding and updating items, using the Search service, and checking users' permissions.  Check out the [documentation](https://github.com/DroopyTersen/spscript#methods) for a full list of helper methods.
+SPScript isn't only for querying list items.  It also provides useful helpers for adding/updating items, using SharePoint Search, and checking users' permissions.  Check out the [documentation](https://github.com/DroopyTersen/spscript#methods) for a full list of helper methods.
